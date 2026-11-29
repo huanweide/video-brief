@@ -71,8 +71,9 @@ BV id ──① fetch subtitles──> raw subtitles ──② clean──> plai
 ```bash
 git clone https://github.com/huanweide/video-brief.git
 cd video-brief
-# Core has zero third-party dependencies (clean / render are pure Python stdlib);
-# ASR reuses the bili-subtitle-extractor pipeline when no CC subtitles.
+# Core has zero third-party dependencies (clean / render are pure Python stdlib).
+# The subtitle extractor is vendored at vendor/bili_subtitle_skill.py — clone and run,
+# no separate bili-subtitle-extractor install. Override with BILI_SUBTITLE_EXTRACTOR_PY.
 # Optional: audio transcoding for no-subtitle videos needs ffmpeg
 #   Windows: winget install Gyan.FFmpeg  (or download from ffmpeg.org, add bin to PATH)
 #   macOS:   brew install ffmpeg

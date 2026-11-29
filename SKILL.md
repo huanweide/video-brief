@@ -30,8 +30,9 @@ python "C:/Users/Administrator/.workbuddy/skills/video-brief/video_brief.py" BV1
 
 ## 三步流程
 
-1. **取字幕**：`video_brief.py` 复用 `bili-subtitle-extractor` 的链路——
-   有 CC 字幕直接下载解析，没有则下载音频走硅基流动 ASR。
+1. **取字幕**：`video_brief.py` 复用字幕提取链路（脚本已 vendor 在
+   `vendor/bili_subtitle_skill.py`，独立 clone 即可用）——有 CC 字幕直接下载解析，
+   没有则下载音频走硅基流动 ASR。可用 `BILI_SUBTITLE_EXTRACTOR_PY` 覆盖。
 2. **清洗**：去时间戳、去 VTT/SRT 结构残留、去自动字幕滚动重复、合并碎句成
    自然段，产出 `transcript.txt`；同时生成 `meta.json` 和填好占位符的
    `brief-input.md`。

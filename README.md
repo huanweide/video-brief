@@ -69,7 +69,8 @@ BV号 ──① 取字幕──> 原料字幕 ──② 清洗──> 纯文本 
 ```bash
 git clone https://github.com/huanweide/video-brief.git
 cd video-brief
-# 核心零第三方依赖（清洗 / 渲染纯 Python 标准库）；无 CC 字幕走 ASR 时复用 bili-subtitle-extractor 链路
+# 核心零第三方依赖（清洗 / 渲染纯 Python 标准库）。字幕提取器已随仓 vendor 在 vendor/bili_subtitle_skill.py，
+# clone 下来即可用，无需另装 bili-subtitle-extractor；也可设 BILI_SUBTITLE_EXTRACTOR_PY 指向兼容脚本覆盖。
 # 可选：无字幕音频转码需要 ffmpeg（Windows: winget install Gyan.FFmpeg / macOS: brew install ffmpeg / Linux: sudo apt install ffmpeg）
 ```
 

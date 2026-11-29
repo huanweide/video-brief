@@ -33,10 +33,14 @@ from datetime import datetime
 
 SKILL_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# 字幕提取脚本（参照一）：优先同辈 skills 目录，其次环境变量覆盖
+# 字幕提取脚本（参照一）：提供 5 个接口 http_get/get_video_info/get_subtitle_list/
+# extract，GitHub 上的 bili-subtitle-extractor CLI 版接口不同（extract_subtitle），
+# 不能拿来顶替。故把 skill 版随本仓 vendor，独立 clone 即可跑。
+# 解析顺序：环境变量显式覆盖 > 仓内 vendor > 同辈 skills 目录（兼容旧布局）。
 EXTRACTOR_CANDIDATES = [
-    os.path.join(SKILL_DIR, "..", "bili-subtitle-extractor", "bili_subtitle_skill.py"),
     os.environ.get("BILI_SUBTITLE_EXTRACTOR_PY", ""),
+    os.path.join(SKILL_DIR, "vendor", "bili_subtitle_skill.py"),
+    os.path.join(SKILL_DIR, "..", "bili-subtitle-extractor", "bili_subtitle_skill.py"),
 ]
 EXTRACTOR_PY = next((p for p in EXTRACTOR_CANDIDATES if p and os.path.isfile(p)), None)
 
@@ -303,8 +307,9 @@ def load_extractor():
     """importlib 动态加载参照一的脚本，复用它的字幕链路与 http 工具。"""
     if not EXTRACTOR_PY:
         raise RuntimeError(
-            "找不到 bili-subtitle-extractor/bili_subtitle_skill.py，"
-            "请设置环境变量 BILI_SUBTITLE_EXTRACTOR_PY 指向它")
+            "找不到字幕提取脚本 vendor/bili_subtitle_skill.py。"
+            "本仓应自带该文件；若被删，请从仓库重新拉取，"
+            "或设置环境变量 BILI_SUBTITLE_EXTRACTOR_PY 指向兼容 skill 版脚本")
     spec = importlib.util.spec_from_file_location("bili_subtitle_skill", EXTRACTOR_PY)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

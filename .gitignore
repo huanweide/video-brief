@@ -2,3 +2,6 @@ output/
 __pycache__/
 *.pyc
 .env
+# vendor/bili_subtitle_skill.py import 时的产物（原脚本既有行为，非本仓改动）
+vendor/字幕/
+vendor/temp_audio/
